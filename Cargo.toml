@@ -1,0 +1,22 @@
+[package]
+name = "exa-menus"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "ExaMenus — declarative JSONC GUI menu engine with layouts, priorities, templates, conditions, actions, ExaEconomy IPC & hot-reload commands for Pumpkin MC"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+exa-core = { path = "../../", features = ["app", "storage", "commands", "text", "i18n", "config", "nbt", "gui", "forms", "ipc", "placeholders", "pdc"] }
+pumpkin-plugin-api = { git = "https://github.com/Pumpkin-MC/Pumpkin" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tracing = "0.1"
+
+[profile.release]
+lto = true
+opt-level = "s"
+codegen-units = 1
+strip = "symbols"
